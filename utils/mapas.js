@@ -27,15 +27,15 @@ const Mapas = (function () {
     { nombre: 'Artemisa', lon: -83.05, lat: 22.58 }, // separada de La Habana para que las burbujas no se tapen
     { nombre: 'La Habana', lon: -82.38, lat: 23.11 },
     { nombre: 'Mayabeque', lon: -81.95, lat: 22.62 }, // ídem: al sureste de La Habana
-    { nombre: 'Matanzas', lon: -81.58, lat: 23.04 },
+    { nombre: 'Matanzas', lon: -81.20, lat: 23.00 },
     { nombre: 'Villa Clara', lon: -79.97, lat: 22.40 },
     { nombre: 'Cienfuegos', lon: -80.44, lat: 22.15 },
     { nombre: 'Sancti Spíritus', lon: -79.44, lat: 21.93 },
     { nombre: 'Ciego de Ávila', lon: -78.76, lat: 21.84 },
     { nombre: 'Camagüey', lon: -77.91, lat: 21.38 },
-    { nombre: 'Las Tunas', lon: -76.95, lat: 20.96 },
-    { nombre: 'Holguín', lon: -76.26, lat: 20.89 },
-    { nombre: 'Granma', lon: -76.64, lat: 20.38 },
+    { nombre: 'Las Tunas', lon: -77.15, lat: 21.12 },
+    { nombre: 'Holguín', lon: -75.95, lat: 20.93 },
+    { nombre: 'Granma', lon: -76.80, lat: 20.22 },
     { nombre: 'Santiago de Cuba', lon: -75.82, lat: 20.02 },
     { nombre: 'Guantánamo', lon: -75.21, lat: 20.14 },
     { nombre: 'Isla de la Juventud', lon: -82.85, lat: 21.74 }
@@ -73,14 +73,6 @@ const Mapas = (function () {
   function caminoIslaJuventud() { return CAMINO_ISLA_JUVENTUD; }
   function caminosCayos() { return CAMINOS_CAYOS.slice(); }
 
-  // Radio de la burbuja según cuántos salones hay: raíz cuadrada para que
-  // La Habana (69) no aplaste a las provincias de 2 o 3.
-  function radioBurbuja(cantidad) {
-    const n = Math.max(0, Number(cantidad) || 0);
-    if (!n) return 5;
-    return Math.min(26, Math.round((9 + Math.sqrt(n) * 2.2) * 10) / 10);
-  }
-
   // Enlace «Cómo llegar»: Google Maps con la dirección completa. En el
   // teléfono abre la app de mapas con la búsqueda; null si no hay dirección.
   function urlComoLlegar(ubicacion) {
@@ -92,7 +84,7 @@ const Mapas = (function () {
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(partes.join(', '));
   }
 
-  return { ANCHO, ALTO, PROVINCIAS, proyectar, caminoCosta, caminoIslaJuventud, caminosCayos, radioBurbuja, urlComoLlegar };
+  return { ANCHO, ALTO, PROVINCIAS, proyectar, caminoCosta, caminoIslaJuventud, caminosCayos, urlComoLlegar };
 })();
 if (typeof window !== 'undefined') window.Mapas = Mapas;
 if (typeof module !== 'undefined' && module.exports) module.exports = Mapas;

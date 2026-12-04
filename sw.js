@@ -1,4 +1,4 @@
-const CACHE_NAME = 'romahub-warm-v6';
+const CACHE_NAME = 'romahub-warm-v7';
 const APP_SHELL = [
   './index.html',
   './favoritos.html',

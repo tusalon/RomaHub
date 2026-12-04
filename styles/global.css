@@ -299,8 +299,12 @@ body {
    ya apaga esta animación. */
 .mapa-burbuja { transform-box: fill-box; transform-origin: center; animation: mapaPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
 .mapa-burbuja .mapa-esfera { transform-box: fill-box; transform-origin: center; transition: transform 180ms ease; }
-.mapa-burbuja:hover .mapa-esfera, .mapa-burbuja:focus-visible .mapa-esfera { transform: scale(1.14); }
+.mapa-burbuja:hover .mapa-esfera, .mapa-burbuja:focus-visible .mapa-esfera { transform: translateY(-4px) scale(1.06); }
 @keyframes mapaPop {
   from { opacity: 0; transform: scale(0.3); }
   to { opacity: 1; transform: scale(1); }
 }
+
+/* En pantallas estrechas el mapa mantiene un tamano legible y se desliza. */
+.mapa-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.mapa-svg { width: 100%; min-width: 760px; }

@@ -36,10 +36,10 @@ M.caminosCayos().forEach((c) => assert.ok(c.startsWith('M') && c.endsWith('Z')))
   });
 });
 
-// Burbujas: crecen con la raíz (La Habana no aplasta al resto) y con tope.
-assert.equal(M.radioBurbuja(0), 5);
-assert.ok(M.radioBurbuja(1) > 5 && M.radioBurbuja(69) > M.radioBurbuja(10));
-assert.ok(M.radioBurbuja(5000) <= 26);
+// Pines: ninguna capital queda encima de otra (la cabeza del pin mide ~35 de ancho).
+M.PROVINCIAS.forEach((a, i) => M.PROVINCIAS.slice(i + 1).forEach((b) => {
+  assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 35, `pines encimados: ${a.nombre} / ${b.nombre}`);
+}));
 
 // «Cómo llegar»: dirección + municipio + provincia + Cuba, bien codificado.
 assert.equal(M.urlComoLlegar({}), null);
@@ -53,4 +53,4 @@ assert.ok(M.urlComoLlegar({ direccion: 'Calle Obeso' }).includes(encodeURICompon
 // El icono que usa el botón existe en la hoja de estilos.
 assert.match(fs.readFileSync(require('node:path').join(__dirname, '..', 'styles', 'global.css'), 'utf8'), /\.icon-navigation::before/);
 
-console.log('OK: mapa de Cuba (proyección, costa, burbujas) y «Cómo llegar» verificados');
+console.log('OK: mapa de Cuba (proyección, costa, pines) y «Cómo llegar» verificados');
