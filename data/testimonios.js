@@ -1,4 +1,7 @@
-// Testimonios reales publicados en la landing de Rservasroma
+// Testimonios reales publicados en la landing de Rservasroma.
+// Leci N. se quito el 04/12/2026 por lo mismo que en House el 13/10: decia
+// "las ausencias bajaron a cero" y sus datos no lo respaldan (2 reservas en
+// junio, 0 ausencias, sin un antes y un despues medido).
 // (tusalon.github.io/HouseofRservasRoma). Son duenas de negocio hablando
 // de la app, NO clientas valorando salones. Se comparte esta misma lista
 // entre NegociosTestimonios.js (home) y RegisterBusinessPage.js (registro)
@@ -15,11 +18,5 @@ window.TESTIMONIOS_NEGOCIOS = [
     texto: 'Por muy poco cada mes tengo una app con mi nombre, mis colores y mis servicios. Las clientas piensan que invertí miles. Lo recomiendo sin dudar.',
     nombre: 'Carla R.',
     negocio: 'Nails Carla Salon · Cuba'
-  },
-  {
-    id: 'leci',
-    texto: 'Los anticipos me salvaron. Antes las clientas cancelaban y yo perdía el turno. Ahora pagan para reservar y las ausencias bajaron a cero.',
-    nombre: 'Leci N.',
-    negocio: "Leci's Nails · Cuba"
   }
 ];

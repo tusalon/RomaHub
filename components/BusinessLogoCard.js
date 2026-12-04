@@ -61,7 +61,7 @@ function BusinessLogoCard({ business, onOpen }) {
 
           <div className="mt-4 flex items-center justify-between gap-3" data-name="logo-card-bottom" data-file="components/BusinessLogoCard.js">
             {b.estrellas > 0 ? (
-              <span className="text-xs text-[var(--text-muted)]" data-name="rating-total" data-file="components/BusinessLogoCard.js">{b.totalValoraciones} {b.totalValoraciones === 1 ? 'valoracion' : 'valoraciones'}</span>
+              <span className="text-xs text-[var(--text-muted)]" data-name="rating-total" data-file="components/BusinessLogoCard.js">{b.totalValoraciones} {b.totalValoraciones === 1 ? 'valoración' : 'valoraciones'}</span>
             ) : (
               <span className="text-xs text-[var(--text-muted)]" data-name="no-rating" data-file="components/BusinessLogoCard.js">Sin valoraciones</span>
             )}

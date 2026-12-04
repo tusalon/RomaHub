@@ -7,10 +7,14 @@ function HomePage({ initialParams }) {
     const allBusinesses = MockData.listBusinesses();
 
     const provinceCounts = React.useMemo(() => {
+      // La cuadricula dice "Explora por provincia" y es de Cuba: Jaen o
+      // Puerto Rico aqui descolocan. Esos negocios siguen saliendo en el
+      // directorio y en la busqueda por nombre.
+      const PROVINCIAS_CUBA = new Set(['Pinar del Río', 'Artemisa', 'La Habana', 'Mayabeque', 'Matanzas', 'Villa Clara', 'Cienfuegos', 'Sancti Spíritus', 'Ciego de Ávila', 'Camagüey', 'Las Tunas', 'Holguín', 'Granma', 'Santiago de Cuba', 'Guantánamo', 'Isla de la Juventud']);
       const counts = {};
       allBusinesses.forEach((b) => {
         const prov = b.ubicacion?.provincia || '';
-        if (!prov) return;
+        if (!prov || !PROVINCIAS_CUBA.has(prov)) return;
         if (!counts[prov]) counts[prov] = 0;
         counts[prov]++;
       });
@@ -49,7 +53,7 @@ function HomePage({ initialParams }) {
             subtitle=""
             badge="Mejor valorados por clientas verificadas"
             items={top}
-            emptyText="Aun no hay valoraciones verificadas."
+            emptyText="Aún no hay valoraciones verificadas."
             data-name="top-rated"
             data-file="pages/home/HomePage.js"
           />
@@ -82,9 +86,9 @@ function HomePage({ initialParams }) {
         </section>
 
         <BusinessRail
-          title="Mas reservados"
+          title="Más reservados"
           subtitle=""
-          badge="Los mas activos esta semana"
+          badge="Los más activos esta semana"
           items={featured}
           data-name="weekly-featured"
           data-file="pages/home/HomePage.js"

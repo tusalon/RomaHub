@@ -44,7 +44,7 @@ function Footer() {
                 </p>
               </div>
               <p className="text-xs text-gray-400 leading-relaxed max-w-xs" data-name="footer-sub" data-file="components/Footer.js">
-                El directorio de la belleza en Cuba. Encuentra tu salon, reserva online y compra productos y cursos directo del negocio.
+                El directorio de la belleza en Cuba. Encuentra tu salón, reserva online y compra productos y cursos directo del negocio.
               </p>
               <p className="text-xs text-gray-500 leading-relaxed max-w-xs" data-name="footer-eco" data-file="components/Footer.js">
                 Parte del ecosistema Rservasroma.

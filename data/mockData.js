@@ -6,6 +6,7 @@ const MockData = (() => {
   let loadedFromSupabase = false;
   let loadError = null;
   let totalReservasHoy = 0;
+  let totalReservasSemana = 0;
 
   const defaultCoverUrl = '';
   const defaultLogoUrl = '';
@@ -16,7 +17,7 @@ const MockData = (() => {
   // normalizado en sessionStorage para pintar al instante y refrescar detras.
   // Cambiar la version invalida caches que pudieron guardar solo los primeros
   // 1,000 servicios por el limite de filas de Supabase.
-  const CACHE_KEY = 'romahub-negocios-v3';
+  const CACHE_KEY = 'romahub-negocios-v4';
   const CACHE_TTL_MS = 5 * 60 * 1000;
 
   function leerCache() {
@@ -39,7 +40,8 @@ const MockData = (() => {
         businesses,
         showcaseItems,
         promotions,
-        totalReservasHoy
+        totalReservasHoy,
+        totalReservasSemana
       }));
     } catch (error) {
       // sessionStorage lleno o bloqueado: seguimos sin cache, no es critico.
@@ -519,6 +521,7 @@ const MockData = (() => {
         showcaseItems = guardado.showcaseItems || [];
         promotions = guardado.promotions || businesses.flatMap((business) => business.promociones || []);
         totalReservasHoy = guardado.totalReservasHoy || 0;
+        totalReservasSemana = guardado.totalReservasSemana || 0;
         loadedFromSupabase = true;
         loadError = null;
         setTimeout(() => { loadBusinesses(true).catch(() => {}); }, 0);
@@ -536,7 +539,11 @@ const MockData = (() => {
 
       try {
         const CAMPOS_NEGOCIO = 'id,nombre,telefono,especialidad,slug,logo_url,imagen_fondo_url,imagen_fondo_tipo,imagen_fondo_pos_x,imagen_fondo_pos_y,mensaje_bienvenida,instagram,facebook,sitio_web,direccion,horario_atencion,configurado,plan,provincia,municipio,es_tienda_externa,romahub_estado,whatsapp_moneda';
-        const [rowsRserva, rowsExternas, ratingData] = await Promise.all([
+        // Servicios viaja en la PRIMERA ola: listBusinesses() solo muestra
+        // negocios con servicios, asi que sin esta tabla la fase 1 pintaria
+        // un directorio vacio. Es ademas la consulta mas lenta (~3 s), y
+        // antes ni siquiera empezaba hasta terminar la primera ola.
+        const [rowsRserva, rowsExternas, ratingData, serviciosRows] = await Promise.all([
           // Ya no exige suscripcion activa: el directorio muestra todo negocio
           // configurado, tenga o no suscripcion al dia. El diamante 💎 nunca
           // dependio de esto en el codigo (normalizeBusiness lo calcula solo
@@ -546,7 +553,8 @@ const MockData = (() => {
           supabaseFetchAll(`negocios?configurado=eq.true&select=${CAMPOS_NEGOCIO}&order=nombre.asc,id.asc`),
           // Tiendas externas: se identifican por el flag, no por suscripcion.
           optionalSupabaseFetchAll(`negocios?configurado=eq.true&es_tienda_externa=eq.true&select=${CAMPOS_NEGOCIO}&order=nombre.asc,id.asc`),
-          fetchVerifiedRatings()
+          fetchVerifiedRatings(),
+          optionalSupabaseFetchAll('servicios?activo=eq.true&select=id,negocio_id,nombre,precio,precio_moneda,categoria,orden&order=negocio_id.asc,orden.asc,nombre.asc,id.asc')
         ]);
 
         // Combinar sin duplicar: un negocio con suscripción manda sobre su
@@ -557,22 +565,35 @@ const MockData = (() => {
           ...(rowsExternas || []).filter((r) => !idsRserva.has(r.id))
         ];
 
-        // Estas cinco consultas son independientes entre si: encadenarlas con
-        // await sumaba cinco viajes de ida y vuelta antes de pintar nada, que
-        // con internet lento es justo lo que hacia eterno el "Cargando...".
-        // De la tabla reservas solo se piden las tres columnas que se usan
-        // para contar: traer select=* exponia datos privados de las clientas
-        // (nombre, WhatsApp, precios, notas de cobro) a cualquier visitante.
+        // FASE 1: con negocios, valoraciones y servicios ya se puede pintar
+        // el directorio y el radar. Se avisa a la pagina y lo demas (reservas,
+        // productos, cursos y promociones) llega por detras en la fase 2.
+        const relationsFase1 = { servicios: groupByBusiness(serviciosRows), productos: {}, cursos: {}, promociones: {}, resenas: {} };
+        businesses = (rows || [])
+          .map((row) => {
+            const business = normalizeBusiness(row, relationsFase1, ratingData);
+            business.reservasSemana = 0;
+            business.detallesCargados = false;
+            business.tieneTienda = false;
+            return business;
+          })
+          .filter((business) => business.id);
+        loadedFromSupabase = true;
+        loadError = null;
+        avisarDatosListos('negocios');
+
+        // FASE 2: estas consultas son independientes entre si. De la tabla
+        // reservas solo se piden las tres columnas que se usan para contar:
+        // traer select=* exponia datos privados de las clientas (nombre,
+        // WhatsApp, precios, notas de cobro) a cualquier visitante.
         const [
           reservasHoyCount,
-          serviciosRows,
           reservasSemanaRows,
           productosTiendaRows,
           cursosTiendaRows,
           promocionesRows
         ] = await Promise.all([
           optionalSupabaseCount('reservas?created_at=gte.' + encodeURIComponent(getTodayStartIso()) + '&select=id'),
-          optionalSupabaseFetchAll('servicios?activo=eq.true&select=id,negocio_id,nombre,precio,precio_moneda,categoria,orden&order=negocio_id.asc,orden.asc,nombre.asc,id.asc'),
           optionalSupabaseFetchAll('reservas?created_at=gte.' + encodeURIComponent(getWeekStartIso()) + '&select=id,negocio_id,created_at,estado&order=created_at.asc,id.asc'),
           tiendaTablesEnabled()
             ? optionalSupabaseFetchAll('productos?activo=eq.true&select=id,negocio_id,nombre,descripcion,precio,moneda,imagen_url,categoria,stock,activo,destacado,orden&order=negocio_id.asc,destacado.desc,orden.asc,nombre.asc,id.asc')
@@ -585,6 +606,10 @@ const MockData = (() => {
         totalReservasHoy = reservasHoyCount;
         const tiendasIds = new Set([...businessIdSet(productosTiendaRows), ...businessIdSet(cursosTiendaRows)]);
         const reservasSemanaPorNegocio = countWeeklyReservations(reservasSemanaRows);
+        // Total semanal con el mismo filtro que el conteo por negocio (solo
+        // reservas activas): es la cifra del hero, que a medianoche no
+        // arranca en 0 como hacia "reservas hoy".
+        totalReservasSemana = Object.values(reservasSemanaPorNegocio).reduce((a, b) => a + b, 0);
 
         const relations = {
           servicios: groupByBusiness(serviciosRows),
@@ -642,9 +667,8 @@ const MockData = (() => {
         ].filter(Boolean);
         promotions = businesses.flatMap((business) => business.promociones || []);
 
-        loadedFromSupabase = true;
-        loadError = null;
         guardarCache();
+        avisarDatosListos('completo');
         console.log(`RomaHub cargo ${businesses.length} negocios desde Supabase (${showcaseItems.length} productos/cursos, ${Object.keys(ratingData).length} con valoraciones verificadas)`);
         return businesses.slice();
       } catch (error) {
@@ -733,6 +757,20 @@ const MockData = (() => {
 
   function getTodayReservations() {
     return totalReservasHoy;
+  }
+
+  function getWeekReservations() {
+    return totalReservasSemana;
+  }
+
+  // Aviso para que la pagina repinte sin esperar a que termine todo
+  // loadBusinesses: la fase 1 pinta el directorio y la fase 2 lo completa.
+  function avisarDatosListos(fase) {
+    try {
+      window.dispatchEvent(new CustomEvent('romahub:datos', { detail: { fase } }));
+    } catch (error) {
+      // Navegador sin CustomEvent: la pagina pinta al resolverse la promesa.
+    }
   }
 
   function listTopRated() {
@@ -915,5 +953,5 @@ const MockData = (() => {
       .sort(ordenNegocio);
   }
 
-  return { listBusinesses, listUpcomingBusinesses, listTopRated, listWeeklyFeatured, listRomaStores, listShowcaseProducts, getShowcaseCount, listPromotions, listRomaReviews, searchBusinesses, searchUpcomingBusinesses, getBusinessById, loadBusinesses, loadBusinessDetails, getLoadError, getTodayReservations, addReview, addOrder };
+  return { listBusinesses, listUpcomingBusinesses, listTopRated, listWeeklyFeatured, listRomaStores, listShowcaseProducts, getShowcaseCount, listPromotions, listRomaReviews, searchBusinesses, searchUpcomingBusinesses, getBusinessById, loadBusinesses, loadBusinessDetails, getLoadError, getTodayReservations, getWeekReservations, addReview, addOrder };
 })();

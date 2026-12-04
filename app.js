@@ -43,6 +43,7 @@ class ErrorBoundary extends React.Component {
 function App() {
   try {
     const [dataReady, setDataReady] = React.useState(false);
+    const [, setTick] = React.useState(0);
     const [dataError, setDataError] = React.useState('');
     const [params, setParams] = React.useState(() => {
       try {
@@ -51,6 +52,17 @@ function App() {
         return { nombre: '', servicio: '', ubicacion: '' };
       }
     });
+
+    React.useEffect(() => {
+      // La carga avisa en dos fases (ver mockData.loadBusinesses): la primera
+      // pinta el directorio y la segunda completa reservas, tienda y ofertas.
+      const onDatos = () => {
+        setDataReady(true);
+        setTick((t) => t + 1);
+      };
+      window.addEventListener('romahub:datos', onDatos);
+      return () => window.removeEventListener('romahub:datos', onDatos);
+    }, []);
 
     React.useEffect(() => {
       let mounted = true;

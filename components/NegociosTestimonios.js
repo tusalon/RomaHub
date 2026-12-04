@@ -16,7 +16,7 @@ function NegociosTestimonios() {
               Lo que dicen los negocios
             </h2>
             <p className="sub-section-rr mt-2" data-name="testimonios-sub" data-file="components/NegociosTestimonios.js">
-              Duenas de salon que ya reciben sus reservas con Rservasroma, la app detras de RomaHub.
+              Dueñas de salón que ya reciben sus reservas con Rservasroma, la app detrás de RomaHub.
             </p>
           </div>
 
@@ -47,10 +47,10 @@ function NegociosTestimonios() {
           <div className="mt-5 surface-rr p-5 flex flex-col sm:flex-row sm:items-center gap-4 justify-between" data-name="testimonios-cta" data-file="components/NegociosTestimonios.js">
             <div data-name="testimonios-cta-copy" data-file="components/NegociosTestimonios.js">
               <p className="text-sm font-bold text-[#261D29]" data-name="testimonios-cta-title" data-file="components/NegociosTestimonios.js">
-                ¿Tienes un salon y quieres aparecer aqui?
+                ¿Tienes un salón y quieres aparecer aquí?
               </p>
               <p className="mt-1 text-sm text-[var(--text-muted)] leading-relaxed" data-name="testimonios-cta-sub" data-file="components/NegociosTestimonios.js">
-                Aparecer en RomaHub es gratis. La agenda online va con Rservasroma: 15 dias de prueba, luego 1,500 CUP al mes en Cuba.
+                Aparecer en RomaHub es gratis. La agenda online va con Rservasroma: 15 días de prueba, luego 1,500 CUP al mes en Cuba.
               </p>
             </div>
             <a

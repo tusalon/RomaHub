@@ -2,7 +2,7 @@ function HomeHero({ initialParams }) {
   try {
     const businesses = MockData.listBusinesses();
     const totalBusinesses = businesses.length;
-    const reservasHoy = MockData.getTodayReservations ? MockData.getTodayReservations() : 0;
+    const reservasSemana = MockData.getWeekReservations ? MockData.getWeekReservations() : 0;
     // Carrusel para mostrar de un vistazo todos los rubros que cubre el
     // directorio, no solo el que mas negocios tiene hoy (unas). "unas" usa
     // una foto real subida por un negocio (Exotic Nails by Yuly) porque es
@@ -44,15 +44,6 @@ function HomeHero({ initialParams }) {
         </a>
         <div className="container-rr relative grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-10 lg:gap-6 items-center" data-name="home-hero-inner" data-file="pages/home/HomeHero.js">
           <div className="max-w-3xl hero-anim-rr" data-name="home-hero-copy" data-file="pages/home/HomeHero.js">
-            {/* Insignia honesta de apertura: RomaHub de verdad acaba de
-                lanzarse, asi que decirlo no es una afirmacion exagerada.
-                Nada de urgencia falsa ("solo por tiempo limitado") porque
-                el directorio gratis no tiene fecha de vencimiento. */}
-            <div className="inline-flex items-center gap-1.5 mb-3 px-3 py-1.5 rounded-full bg-[rgba(104,24,49,0.08)] border border-[rgba(104,24,49,0.18)]" data-name="hero-launch-badge" data-file="pages/home/HomeHero.js">
-              <span aria-hidden="true">🎉</span>
-              <span className="text-xs font-bold text-[#681831]" data-name="hero-launch-badge-text" data-file="pages/home/HomeHero.js">Recién inaugurado</span>
-            </div>
-
             <p className="kicker-rr mb-5" data-name="hero-kicker" data-file="pages/home/HomeHero.js">
               El directorio de la belleza en Cuba
             </p>
@@ -133,8 +124,8 @@ function HomeHero({ initialParams }) {
                 <p className="text-[11px] text-[var(--text-muted)] mt-0.5" data-name="stat-free-label" data-file="pages/home/HomeHero.js">para negocios</p>
               </div>
               <div className="px-4 py-3 rounded-r-xl border border-[var(--border)] bg-white" data-name="stat-today" data-file="pages/home/HomeHero.js">
-                <p className="text-xl md:text-2xl num-rr text-[#261D29]" data-name="stat-today-value" data-file="pages/home/HomeHero.js"><span className="countup-rr" data-target={Number(reservasHoy || 0)}>{Number(reservasHoy || 0)}</span></p>
-                <p className="text-[11px] text-[var(--text-muted)] mt-0.5" data-name="stat-today-label" data-file="pages/home/HomeHero.js">reservas hoy</p>
+                <p className="text-xl md:text-2xl num-rr text-[#261D29]" data-name="stat-today-value" data-file="pages/home/HomeHero.js"><span className="countup-rr" data-target={Number(reservasSemana || 0)}>{Number(reservasSemana || 0)}</span></p>
+                <p className="text-[11px] text-[var(--text-muted)] mt-0.5" data-name="stat-today-label" data-file="pages/home/HomeHero.js">reservas esta semana</p>
               </div>
             </div>
           </div>
