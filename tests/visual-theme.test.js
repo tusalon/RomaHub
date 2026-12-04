@@ -22,7 +22,7 @@ assert.match(index, /styles\/global\.css\?v=warm-3/);
 assert.match(manifest, /"theme_color":\s*"#681831"/);
 // La version de la cache sube con cada publicacion; la prueba solo exige
 // que exista una y que no se quede clavada en una vieja conocida.
-assert.match(serviceWorker, /romahub-warm-v5/);
+assert.match(serviceWorker, /romahub-warm-v6/);
 assert.ok(fs.existsSync(path.join(__dirname, '..', 'fonts', 'Fraunces-variable.woff2')), 'falta fonts/Fraunces-variable.woff2');
 
 // --- Escala editorial ---

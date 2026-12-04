@@ -19,10 +19,22 @@ assert.ok(por['La Habana'].x < por['Santiago de Cuba'].x);
 assert.ok(por['La Habana'].y < por['Santiago de Cuba'].y);
 assert.ok(por['Pinar del Río'].x < por['Guantánamo'].x);
 
-// La costa es un camino cerrado dentro del lienzo.
+// La costa real (Natural Earth 50m): caminos cerrados dentro del lienzo,
+// con el detalle suficiente para que la isla se reconozca de verdad.
 const camino = M.caminoCosta();
 assert.ok(camino.startsWith('M') && camino.endsWith('Z'));
-assert.ok((camino.match(/L/g) || []).length >= 25, 'costa con suficientes puntos');
+assert.ok((camino.match(/L/g) || []).length >= 200, 'costa con el detalle del 1:50m');
+assert.ok(camino.length < 4000, 'sin pasarse de peso');
+assert.ok(M.caminoIslaJuventud().startsWith('M') && M.caminoIslaJuventud().endsWith('Z'));
+assert.equal(M.caminosCayos().length, 5);
+M.caminosCayos().forEach((c) => assert.ok(c.startsWith('M') && c.endsWith('Z')));
+// Ningún punto proyectado se sale del lienzo (con el margen del viewBox).
+[camino, M.caminoIslaJuventud(), ...M.caminosCayos()].forEach((c) => {
+  c.replace(/[ML]([\d.]+) ([\d.]+)/g, (t, x, y) => {
+    assert.ok(Number(x) > -14 && Number(x) < M.ANCHO + 14 && Number(y) > -16 && Number(y) < M.ALTO + 16, 'punto fuera: ' + t);
+    return t;
+  });
+});
 
 // Burbujas: crecen con la raíz (La Habana no aplasta al resto) y con tope.
 assert.equal(M.radioBurbuja(0), 5);

@@ -9,8 +9,9 @@ function MapaCuba({ conteos, onProvincia }) {
     if (!M) return null;
     const porNombre = conteos || {};
     const provincias = M.PROVINCIAS.map((p) => ({ ...p, cantidad: porNombre[p.nombre] || 0 }));
-    const isla = M.proyectar(-82.85, 21.74);
     const costa = M.caminoCosta();
+    const juventud = M.caminoIslaJuventud();
+    const cayos = M.caminosCayos();
 
     return (
       <div className="relative" data-name="mapa-cuba" data-file="components/MapaCuba.js">
@@ -47,12 +48,16 @@ function MapaCuba({ conteos, onProvincia }) {
             {/* El mar: una trama de puntos suave detrás de la isla. */}
             <rect x="-14" y="-16" width={M.ANCHO + 28} height={M.ALTO + 44} fill="url(#mapaMar)" data-name="mapa-mar" data-file="components/MapaCuba.js" />
 
-            {/* La isla flota: halo blanco, arena en degradado y sombra ciruela. */}
+            {/* La isla real (Natural Earth) flota: halo blanco, arena en degradado
+                y sombra ciruela. Los cayos van finos, sin halo, para no emborronarse. */}
             <g filter="url(#mapaSombra)" data-name="mapa-isla-grupo" data-file="components/MapaCuba.js">
-              <path d={costa} fill="#FFFAF5" stroke="#FFFAF5" strokeWidth="9" strokeLinejoin="round" />
-              <path d={costa} fill="url(#mapaIsla)" stroke="rgba(104,24,49,0.35)" strokeWidth="1.6" strokeLinejoin="round" />
-              <ellipse cx={isla.x} cy={isla.y} rx="19" ry="15" fill="#FFFAF5" stroke="#FFFAF5" strokeWidth="7" />
-              <ellipse cx={isla.x} cy={isla.y} rx="17" ry="13" fill="url(#mapaIsla)" stroke="rgba(104,24,49,0.35)" strokeWidth="1.6" />
+              <path d={costa} fill="#FFFAF5" stroke="#FFFAF5" strokeWidth="8" strokeLinejoin="round" />
+              <path d={costa} fill="url(#mapaIsla)" stroke="rgba(104,24,49,0.35)" strokeWidth="1.4" strokeLinejoin="round" />
+              <path d={juventud} fill="#FFFAF5" stroke="#FFFAF5" strokeWidth="6" strokeLinejoin="round" />
+              <path d={juventud} fill="url(#mapaIsla)" stroke="rgba(104,24,49,0.35)" strokeWidth="1.4" strokeLinejoin="round" />
+              {cayos.map((c, i) => (
+                <path key={i} d={c} fill="url(#mapaIsla)" stroke="rgba(104,24,49,0.28)" strokeWidth="1" strokeLinejoin="round" data-name="mapa-cayo" data-file="components/MapaCuba.js" />
+              ))}
             </g>
 
             {provincias.map((p, i) => (
