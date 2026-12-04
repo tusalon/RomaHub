@@ -25,8 +25,8 @@ window.CLOUDINARY_CLOUD_NAME = window.CLOUDINARY_CLOUD_NAME || 'uyvla7fj';
 // se puede defender. Por eso se muestra siempre en pantalla junto al panel.
 // ACTUALIZALA A MANO cuando se mueva el cambio, y mueve tambien la fecha:
 // una tasa vieja mostrada como actual es peor que no mostrar ninguna.
-window.USD_CUP_TASA = window.USD_CUP_TASA || 650;
-window.USD_CUP_TASA_FECHA = window.USD_CUP_TASA_FECHA || '18/08/2026';
+window.USD_CUP_TASA = window.USD_CUP_TASA || 980;
+window.USD_CUP_TASA_FECHA = window.USD_CUP_TASA_FECHA || '04/12/2026';
 
 // Canal ntfy.sh donde avisa el panel cuando una tienda externa se envia a
 // revision, para que el SuperAdmin la vea sin tener que estar mirando la
