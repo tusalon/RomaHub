@@ -1,4 +1,4 @@
-const CACHE_NAME = 'romahub-warm-v3';
+const CACHE_NAME = 'romahub-warm-v4';
 const APP_SHELL = [
   './index.html',
   './favoritos.html',
@@ -8,9 +8,10 @@ const APP_SHELL = [
   './styles/global.css',
   './utils/pwa.js',
   './utils/reveal.js',
+  './vendor/react.production.min.js',
+  './vendor/react-dom.production.min.js',
   './dist/index.bundle.js',
   './dist/orders.bundle.js',
-  './assets/cuba-provinces.svg',
   './icons/icon-72x72.png',
   './icons/icon-96x96.png',
   './icons/icon-192x192.png',

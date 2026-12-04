@@ -190,6 +190,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .icon-search::before, .icon-search-x::before { content: "\2315"; }
 .icon-map-pin::before, .icon-map::before { content: "\25CE"; }
 .icon-arrow-right::before, .icon-send::before { content: "\2192"; }
+.icon-navigation::before { content: "\27A4"; }
 .icon-chevron-right::before, .icon-external-link::before { content: "\203A"; }
 .icon-chevron-left::before { content: "\2039"; }
 .icon-chevron-up::before { content: "\2303"; }
@@ -235,4 +236,59 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ── Técnicas de Global (04/12/2026), en la paleta de RomaHub ──
+   Las mismas aprobadas en lrproline.com y aplicadas en House: fondo mesh fijo,
+   tarjetas de cristal claro (sin desenfoque extra: pesa), botones con relieve
+   suave, una palabra del titular en cursiva y línea de acento bajo los títulos
+   de sección. Aquí en burdeos, crema y coral — nada de la paleta de LR. */
+
+/* 1 · Fondo mesh fijo: sustituye a los dos radiales tímidos del body. */
+body {
+  background:
+    radial-gradient(85% 55% at 0% 0%, #F8E3DA 0, transparent 100%),
+    radial-gradient(80% 50% at 100% 10%, #EFE3F3 0, transparent 100%),
+    radial-gradient(65% 36% at 55% 42%, #FFF4EC 0, transparent 100%),
+    radial-gradient(85% 48% at 0% 68%, #F5E9DB 0, transparent 100%),
+    radial-gradient(85% 50% at 100% 82%, #F8E0DE 0, transparent 100%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* 2 · Cristal claro: el fondo se asoma a través de las tarjetas. */
+.surface-rr {
+  background: linear-gradient(150deg, rgba(255, 253, 254, 0.9), rgba(255, 251, 248, 0.62));
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 22px rgba(38, 29, 41, 0.08), inset 0 1px 0 #fff;
+}
+
+/* 3 · Relieve suave en el botón primario; al pulsarlo se hunde. */
+.btn-primary-rr {
+  box-shadow: 4px 6px 14px rgba(104, 24, 49, 0.28), -3px -3px 9px rgba(255, 255, 255, 0.8), inset 1px 1px 2px rgba(255, 255, 255, 0.35), inset -2px -3px 5px rgba(0, 0, 0, 0.16);
+}
+.btn-primary-rr:hover {
+  box-shadow: 6px 10px 20px rgba(104, 24, 49, 0.32), -3px -3px 9px rgba(255, 255, 255, 0.8), inset 1px 1px 2px rgba(255, 255, 255, 0.35), inset -2px -3px 5px rgba(0, 0, 0, 0.16);
+}
+.btn-primary-rr:active {
+  box-shadow: inset 3px 4px 8px rgba(0, 0, 0, 0.28), inset -2px -2px 5px rgba(255, 255, 255, 0.18);
+}
+.btn-ghost-rr {
+  box-shadow: 5px 5px 12px rgba(38, 29, 41, 0.08), -5px -5px 12px rgba(255, 255, 255, 0.85);
+}
+
+/* 4 · Una palabra del titular en cursiva (técnica de la alianza / Lilly). */
+[data-name="hero-title-accent"] {
+  font-style: italic;
+}
+
+/* 5 · Línea de acento bajo el título de cada sección, coral → burdeos. */
+.h-section-rr::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: linear-gradient(100deg, var(--coral, #FF675C), var(--primary-color));
 }

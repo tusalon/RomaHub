@@ -62,6 +62,19 @@ function BusinessHeader({ business }) {
                   <span data-name="address-text" data-file="pages/business/BusinessHeader.js">{b.ubicacion.direccion}</span>
                 </p>
               ) : null}
+              {window.Mapas?.urlComoLlegar(b.ubicacion) ? (
+                <a
+                  className="inline-flex items-center gap-1.5 mt-2 text-sm font-bold text-[var(--primary-color)] underline underline-offset-4 decoration-[rgba(104,24,49,0.35)] hover:decoration-[var(--primary-color)]"
+                  href={window.Mapas.urlComoLlegar(b.ubicacion)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-name="como-llegar"
+                  data-file="pages/business/BusinessHeader.js"
+                >
+                  <span className="icon-navigation text-base" aria-hidden="true"></span>
+                  Cómo llegar
+                </a>
+              ) : null}
               {/* El horario va aqui y no en la columna lateral: esa columna es
                   hidden lg:block, y en el movil es justo donde mas falta hace. */}
               {b.horario ? (

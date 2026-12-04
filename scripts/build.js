@@ -9,6 +9,7 @@ const distDir = path.join(root, 'dist');
 const bundles = {
   'index.bundle.js': [
     'utils/navigation.js',
+    'utils/mapas.js',
     'utils/format.js',
     'utils/romahub-analytics.js',
     'utils/romahub-saved.js',
@@ -29,6 +30,7 @@ const bundles = {
     'components/PromotionCard.js',
     'components/NegociosTestimonios.js',
     'components/RadarPrecios.js',
+    'components/MapaCuba.js',
     // RomaReviewsRail.js y TopRatedCarousel.js quedan fuera a proposito: los
     // archivos siguen ahi por si se retoman, pero hoy no los renderiza ninguna
     // pagina y viajaban en el bundle sin pintar nada. Con la conexion cubana
@@ -40,6 +42,7 @@ const bundles = {
   ],
   'search.bundle.js': [
     'utils/navigation.js',
+    'utils/mapas.js',
     'utils/format.js',
     'utils/romahub-analytics.js',
     'utils/romahub-saved.js',
@@ -58,6 +61,7 @@ const bundles = {
   ],
   'business.bundle.js': [
     'utils/navigation.js',
+    'utils/mapas.js',
     'utils/format.js',
     'utils/romahub-analytics.js',
     'utils/romahub-saved.js',
@@ -89,6 +93,7 @@ const bundles = {
   ],
   'orders.bundle.js': [
     'utils/navigation.js',
+    'utils/mapas.js',
     'utils/format.js',
     'utils/romahub-saved.js',
     'utils/romahub-orders.js',
@@ -100,6 +105,7 @@ const bundles = {
   ],
   'login.bundle.js': [
     'utils/navigation.js',
+    'utils/mapas.js',
     'utils/romahub-saved.js',
     'utils/supabase-auth.js',
     'components/ToastProvider.js',
@@ -110,6 +116,7 @@ const bundles = {
   ],
   'tienda.bundle.js': [
     'utils/navigation.js',
+    'utils/mapas.js',
     'utils/format.js',
     'utils/romahub-analytics.js',
     'utils/romahub-saved.js',
@@ -125,6 +132,7 @@ const bundles = {
   ],
   'producto.bundle.js': [
     'utils/navigation.js',
+    'utils/mapas.js',
     'utils/format.js',
     'utils/romahub-analytics.js',
     'utils/romahub-saved.js',
@@ -140,6 +148,7 @@ const bundles = {
   ],
   'crear-tienda.bundle.js': [
     'utils/navigation.js',
+    'utils/mapas.js',
     'utils/romahub-saved.js',
     'components/ToastProvider.js',
     'components/Header.js',
@@ -149,6 +158,7 @@ const bundles = {
   ],
   'panel.bundle.js': [
     'utils/navigation.js',
+    'utils/mapas.js',
     'utils/format.js',
     'utils/romahub-analytics.js',
     'utils/romahub-saved.js',
@@ -162,6 +172,7 @@ const bundles = {
   ],
   'favorites.bundle.js': [
     'utils/navigation.js',
+    'utils/mapas.js',
     'utils/format.js',
     'utils/romahub-analytics.js',
     'utils/romahub-saved.js',

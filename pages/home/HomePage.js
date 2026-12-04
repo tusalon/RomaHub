@@ -61,8 +61,16 @@ function HomePage({ initialParams }) {
 
         <section className="section-rr" data-name="province-directory" data-file="pages/home/HomePage.js">
           <div className="container-rr" data-name="province-dir-inner" data-file="pages/home/HomePage.js">
-            <span className="kicker-rr block mb-2" data-name="prov-badge" data-file="pages/home/HomePage.js">Directorio por provincia</span>
-            <h2 className="h-section-rr" data-name="prov-title" data-file="pages/home/HomePage.js">Explora por provincia</h2>
+            <span className="kicker-rr block mb-2" data-name="prov-badge" data-file="pages/home/HomePage.js">El mapa de la belleza en Cuba</span>
+            <h2 className="h-section-rr" data-name="prov-title" data-file="pages/home/HomePage.js">Encuentra tu salón en el mapa</h2>
+            <div className="mt-5" data-name="prov-mapa" data-file="pages/home/HomePage.js">
+              <MapaCuba
+                conteos={Object.fromEntries(provinceCounts.map((p) => [p.name, p.count]))}
+                onProvincia={(nombre) => Navigation.goToSearch('', nombre)}
+                data-name="mapa-cuba"
+                data-file="pages/home/HomePage.js"
+              />
+            </div>
             <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3" data-name="prov-grid" data-file="pages/home/HomePage.js">
               {provinceCounts.map((prov) => (
                 <button

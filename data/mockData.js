@@ -110,15 +110,31 @@ const MockData = (() => {
     return response.json();
   }
 
+  // La primera pagina trae el total (Prefer: count=exact) y las demas se piden
+  // EN PARALELO: antes iban en serie y la tabla servicios (4 paginas) sumaba
+  // ~1.5 s extra de "Cargando..." en cada visita fria.
   async function supabaseFetchAll(path, pageSize = 1000, maxRows = 10000) {
-    const rows = [];
-    for (let from = 0; from < maxRows; from += pageSize) {
-      const page = await supabaseFetch(path, {
-        headers: { Range: `${from}-${from + pageSize - 1}` }
-      });
-      rows.push(...page);
-      if (page.length < pageSize) break;
+    const config = getSupabaseConfig();
+    if (!config) throw new Error('Supabase no configurado');
+    const primera = await fetch(`${config.url}/rest/v1/${path}`, {
+      headers: {
+        apikey: config.key,
+        Authorization: `Bearer ${config.key}`,
+        'Cache-Control': 'no-cache',
+        Prefer: 'count=exact',
+        Range: `0-${pageSize - 1}`
+      },
+      cache: 'no-store'
+    });
+    if (!primera.ok) throw new Error(`Supabase ${path}: ${primera.status} ${await primera.text()}`);
+    const rows = await primera.json();
+    const total = Number((primera.headers.get('content-range') || '').split('/').pop());
+    if (!Number.isFinite(total) || total <= rows.length) return rows;
+    const faltan = [];
+    for (let from = pageSize; from < Math.min(total, maxRows); from += pageSize) {
+      faltan.push(supabaseFetch(path, { headers: { Range: `${from}-${from + pageSize - 1}` } }));
     }
+    (await Promise.all(faltan)).forEach((page) => rows.push(...page));
     return rows;
   }
 
