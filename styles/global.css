@@ -292,3 +292,15 @@ body {
   border-radius: 3px;
   background: linear-gradient(100deg, var(--coral, #FF675C), var(--primary-color));
 }
+
+/* El mapa de Cuba: las burbujas entran con un pop escalonado y crecen al
+   pasar el cursor. transform-box hace que el scale gire sobre cada burbuja
+   y no sobre la esquina del SVG. La regla global de prefers-reduced-motion
+   ya apaga esta animación. */
+.mapa-burbuja { transform-box: fill-box; transform-origin: center; animation: mapaPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+.mapa-burbuja .mapa-esfera { transform-box: fill-box; transform-origin: center; transition: transform 180ms ease; }
+.mapa-burbuja:hover .mapa-esfera, .mapa-burbuja:focus-visible .mapa-esfera { transform: scale(1.14); }
+@keyframes mapaPop {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}

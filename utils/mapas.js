@@ -41,6 +41,15 @@ const Mapas = (function () {
     { nombre: 'Isla de la Juventud', lon: -82.85, lat: 21.74 }
   ].map((p) => ({ ...p, ...proyectar(p.lon, p.lat) }));
 
+  // Nombre corto para el rótulo del mapa (el largo no cabe bajo la burbuja).
+  const CORTOS = {
+    'Sancti Spíritus': 'S. Spíritus',
+    'Ciego de Ávila': 'C. de Ávila',
+    'Santiago de Cuba': 'Santiago',
+    'Isla de la Juventud': 'I. Juventud'
+  };
+  PROVINCIAS.forEach((p) => { p.corto = CORTOS[p.nombre] || p.nombre; });
+
   // Costa de Cuba simplificada (lon, lat), de Cabo de San Antonio por el norte
   // hasta Punta de Maisí y de vuelta por el sur. Estilizada a propósito: basta
   // con que se reconozca la isla, no es un mapa de navegación.
